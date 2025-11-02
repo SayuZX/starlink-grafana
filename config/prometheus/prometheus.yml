@@ -14,7 +14,13 @@ scrape_configs:
     scrape_interval: 60m
     scrape_timeout: 70s
     static_configs:
-      - targets: [ 'speedtest_exporter:9090' ]
+      - targets: ['speedtest_exporter:9090']
+
+  - job_name: 'technitium-dns'
+    scrape_interval: 10s
+    scrape_timeout: 10s
+    static_configs:
+      - targets: ['technitium_exporter:8080']
 
   - job_name: 'blackbox'
     scrape_interval: 3s
@@ -23,27 +29,24 @@ scrape_configs:
     params:
       module: [icmp_ipv4]
     static_configs:
-      - targets: [ 'qosping-aws-us-west-1.ol.epicgames.com' ]
+      - targets: [ 'x.com' ]
         labels:
-          name: 'epicgames_us_west'
-      - targets: [ 'qosping-aws-us-east-1.ol.epicgames.com' ]
+          name: 'x'
+      - targets: [ 'net-id1.xyzuan.com' ]
         labels:
-          name: 'epicgames_us_east'
-      - targets: [ 'qosping-aws-eu-west-3.ol.epicgames.com' ]
+          name: 'xyzuan-id-noc'
+      - targets: [ 'youtube.com' ]
         labels:
-          name: 'epicgames_eu-west'
-      - targets: [ 'qosping-aws-ap-southeast-2.ol.epicgames.com' ]
+          name: 'youtube'
+      - targets: [ 'starlink.com' ]
         labels:
-          name: 'epicgames_ap-southeast'
-      - targets: [ 'qosping-aws-sa-east-1.ol.epicgames.com' ]
+          name: 'starlink'
+      - targets: [ 'umm.ac.id' ]
         labels:
-          name: 'epicgames_sa-east'
-      - targets: [ 'qosping-aws-ap-northeast-1.ol.epicgames.com' ]
+          name: 'umm'
+      - targets: [ 'reddit.com' ]
         labels:
-          name: 'epicgames_ap-northeast'
-      - targets: [ 'qosping-aws-me-south-1.ol.epicgames.com' ]
-        labels:
-          name: 'epicgames_me-south'
+          name: 'reddit'
       - targets: [ '8.8.8.8' ]
         labels:
           name: 'google_a'

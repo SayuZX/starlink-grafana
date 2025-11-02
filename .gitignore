@@ -1,5 +1,6 @@
 data/prometheus/*
 !data/prometheus/.gitkeep
 data/grafana/*
+data/influxdb/*
 !data/grafana/.gitkeep
 .idea/
